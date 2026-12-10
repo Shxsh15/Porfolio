@@ -1,369 +1,184 @@
-/* ---------- 1. TEXT IN 3 LANGUAGES: edit freely ---------- */
-const T={
-en:{name:"Giorgi Shishinashvili",n_about:"About",n_why:"Why choose me",n_skills:"Skills",n_docs:"Diplomas",n_contact:"Contact",sk1:"Communication",sk2:"Critical thinking",sk3:"Teamwork",sk4:"Time management",sk5:"Quick learning",sk6:"Georgian & English",sk7:"Programming",sk8:"Python basics",sk9:"Roblox game development",sk10:"Game design",sk11:"Problem solving",sk12:"Research & presentations",sk13:"Media literacy",sk14:"History & culture",
- hello:"Hello, I am",role:"A motivated student ready to learn, grow and make the most of every opportunity at university.",cta:"Why me?",hi:"Hello",
- about:"I am Giorgi Shishinashvili, a student from Georgia who wants to continue my education at your university. I speak fluent Georgian and English, I enjoy learning, and I am ready to work hard to reach my goals. I take part in international conferences, where I have won second and third place, and I have completed programmes such as Stanford's Code in Place and SKILLWILL's Programming From Zero. Besides my studies, I am interested in history, culture and media literacy, and I enjoy building games in Roblox, which taught me how to solve problems and take a project from idea to result. Below you can see why I would be a good student, and you can check my diplomas and certificates.",
- w1t:"Hardworking",w1p:"I study consistently, meet deadlines and put real effort into every assignment.",
- w2t:"Curious",w2p:"I ask questions, dig deeper than the textbook and enjoy understanding why things work.",
- w3t:"Team player",w3p:"I work well in groups, respect other opinions and help classmates succeed.",
- w4t:"Two languages",w4p:"I speak fluent Georgian and English, so I can follow lectures and materials in both.",
- w5t:"Disciplined",w5p:"I manage my time well and stay calm during exams and busy periods.",
- w6t:"Ready to contribute",w6p:"I want to take part in university life, learn from every course and give back to the community.",
- w7t:"Proven results",w7p:"I have taken 2nd and 3rd place at international conferences, which shows I can research, present and compete at a high level.",
- w8t:"Tech skills",w8p:"I completed Stanford's Code in Place and SKILLWILL's Programming From Zero, and I build my own games in Roblox.",
- w9t:"Wide interests",w9p:"From history and the National Archives project to a medical weekend school, I like exploring new fields and connecting ideas.",
- w10t:"Global mindset",w10p:"I take part in international conferences and cultural projects, and I enjoy meeting people from different countries and backgrounds.",
- docempty:"Diplomas and certificates will appear here."},
-ka:{name:"გიორგი შიშინაშვილი",n_about:"ჩემ შესახებ",n_why:"რატომ უნდა მიმიღოთ",n_skills:"უნარები",n_docs:"დიპლომები",n_contact:"კონტაქტი",sk1:"კომუნიკაცია",sk2:"კრიტიკული აზროვნება",sk3:"გუნდური მუშაობა",sk4:"დროის მართვა",sk5:"სწრაფი სწავლა",sk6:"ქართული და ინგლისური",sk7:"პროგრამირება",sk8:"Python-ის საფუძვლები",sk9:"Roblox-ის თამაშების შექმნა",sk10:"გეიმ დიზაინი",sk11:"პრობლემების გადაჭრა",sk12:"კვლევა და პრეზენტაცია",sk13:"მედიაწიგნიერება",sk14:"ისტორია და კულტურა",
- hello:"გამარჯობა, მე ვარ",role:"მოტივირებული სტუდენტი, რომელიც მზადაა ისწავლოს, განვითარდეს და უნივერსიტეტის ყველა შესაძლებლობა გამოიყენოს.",cta:"რატომ მე?",hi:"გამარჯობა",
- about:"მე ვარ გიორგი შიშინაშვილი, მოსწავლე საქართველოდან, რომელსაც სურს განათლების გაგრძელება თქვენს უნივერსიტეტში. თავისუფლად ვფლობ ქართულსა და ინგლისურ ენებს, მიყვარს სწავლა და მზად ვარ შრომისთვის, რათა მიზნებს მივაღწიო. მონაწილეობას ვიღებ საერთაშორისო კონფერენციებში, სადაც მეორე და მესამე ადგილებიც მაქვს მოპოვებული, და წარმატებით გავიარე ისეთი პროგრამები, როგორიცაა Stanford-ის Code in Place და SKILLWILL-ის Programming From Zero. სწავლის გარდა, მაინტერესებს ისტორია, კულტურა და მედიაწიგნიერება, ასევე მიყვარს Roblox-ში თამაშების შექმნა, რამაც მასწავლა პრობლემების გადაჭრა და პროექტის იდეიდან შედეგამდე მიყვანა. ქვემოთ ნახავთ, რატომ ვიქნები კარგი სტუდენტი, და შეგიძლიათ გაეცნოთ ჩემს დიპლომებსა და სერტიფიკატებს.",
- w1t:"შრომისმოყვარე",w1p:"სისტემატურად ვსწავლობ, ვადებს ვიცავ და ყველა დავალებას გულმოდგინედ ვასრულებ.",
- w2t:"ცნობისმოყვარე",w2p:"კითხვებს ვსვამ, სახელმძღვანელოზე ღრმად ვიკვლევ და მომწონს იმის გაგება, რატომ მუშაობს ყველაფერი.",
- w3t:"გუნდური მუშაობა",w3p:"ჯგუფში კარგად ვმუშაობ, სხვის აზრს პატივს ვცემ და თანაკურსელებს წარმატებაში ვეხმარები.",
- w4t:"ორი ენა",w4p:"თავისუფლად ვფლობ ქართულსა და ინგლისურ ენებს, ამიტომ ლექციებსა და მასალებს ორივე ენაზე ვიგებ.",
- w5t:"დისციპლინირებული",w5p:"დროს კარგად ვმართავ და გამოცდებისა და დატვირთულ პერიოდებში სიმშვიდეს ვინარჩუნებ.",
- w6t:"მზად ვარ წვლილის შესატანად",w6p:"მინდა უნივერსიტეტის ცხოვრებაში ჩავერთო, ყველა კურსიდან ბევრი ვისწავლო და საზოგადოებას რაღაც დავუბრუნო.",
- w7t:"დადასტურებული შედეგები",w7p:"საერთაშორისო კონფერენციებზე მეორე და მესამე ადგილები მაქვს მოპოვებული, რაც აჩვენებს, რომ შემიძლია კვლევა, პრეზენტაცია და მაღალ დონეზე კონკურენცია.",
- w8t:"ტექნიკური უნარები",w8p:"გავიარე Stanford-ის Code in Place და SKILLWILL-ის Programming From Zero და Roblox-ში საკუთარ თამაშებს ვქმნი.",
- w9t:"ფართო ინტერესები",w9p:"ისტორიიდან და ეროვნული არქივის პროექტიდან სამედიცინო საკვირაო სკოლამდე, მიყვარს ახალი სფეროების შესწავლა და იდეების დაკავშირება.",
- w10t:"გლობალური აზროვნება",w10p:"მონაწილეობას ვიღებ საერთაშორისო კონფერენციებსა და კულტურულ პროექტებში და მიყვარს სხვადასხვა ქვეყნისა და გარემოს ადამიანებთან ურთიერთობა.",
- docempty:"დიპლომები და სერტიფიკატები აქ გამოჩნდება."},
-ru:{name:"Гиорги Шишинашвили",n_about:"Обо мне",n_why:"Почему стоит выбрать меня",n_skills:"Навыки",n_docs:"Дипломы",n_contact:"Контакты",sk1:"Коммуникация",sk2:"Критическое мышление",sk3:"Командная работа",sk4:"Управление временем",sk5:"Быстрое обучение",sk6:"Грузинский и английский",sk7:"Программирование",sk8:"Основы Python",sk9:"Разработка игр в Roblox",sk10:"Геймдизайн",sk11:"Решение задач",sk12:"Исследования и презентации",sk13:"Медиаграмотность",sk14:"История и культура",
- hello:"Здравствуйте, я",role:"Мотивированный студент, готовый учиться, развиваться и использовать все возможности университета.",cta:"Почему я?",hi:"Привет",
- about:"Меня зовут Гиорги Шишинашвили, я студент из Грузии и хочу продолжить обучение в вашем университете. Я свободно говорю на грузинском и английском, люблю учиться и готов много работать ради своих целей. Я участвую в международных конференциях, где занимал второе и третье места, и успешно прошёл такие программы, как Code in Place от Стэнфорда и Programming From Zero от SKILLWILL. Помимо учёбы меня интересуют история, культура и медиаграмотность, а ещё я люблю создавать игры в Roblox, что научило меня решать задачи и доводить проект от идеи до результата. Ниже вы увидите, почему я стану хорошим студентом, а также сможете ознакомиться с моими дипломами и сертификатами.",
- w1t:"Трудолюбие",w1p:"Я учусь регулярно, соблюдаю сроки и вкладываю реальные усилия в каждое задание.",
- w2t:"Любознательность",w2p:"Я задаю вопросы, копаю глубже учебника и люблю понимать, почему всё работает именно так.",
- w3t:"Командный игрок",w3p:"Хорошо работаю в группе, уважаю чужое мнение и помогаю одногруппникам добиваться успеха.",
- w4t:"Два языка",w4p:"Я свободно говорю на грузинском и английском, поэтому понимаю лекции и материалы на обоих языках.",
- w5t:"Дисциплина",w5p:"Хорошо управляю временем и сохраняю спокойствие во время экзаменов и напряжённых периодов.",
- w6t:"Готов вносить вклад",w6p:"Я хочу участвовать в жизни университета, учиться на каждом курсе и приносить пользу сообществу.",
- w7t:"Подтверждённые результаты",w7p:"Я занимал 2-е и 3-е места на международных конференциях, что показывает мою способность исследовать, выступать и конкурировать на высоком уровне.",
- w8t:"Технические навыки",w8p:"Я прошёл Code in Place от Стэнфорда и Programming From Zero от SKILLWILL, а также создаю собственные игры в Roblox.",
- w9t:"Широкие интересы",w9p:"От истории и проекта Национального архива до медицинской воскресной школы — мне нравится изучать новые области и связывать идеи.",
- w10t:"Глобальное мышление",w10p:"Я участвую в международных конференциях и культурных проектах и люблю общаться с людьми из разных стран и сред.",
- docempty:"Дипломы и сертификаты появятся здесь."}
-};
+:root{--bg:#12101f;--card:#1c1930;--text:#ece9f7;--mute:#a49fc0;--a:#ff7ac6;--b:#7affd1;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 Inter,"Noto Sans Georgian",sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Unbounded,"Noto Sans Georgian",sans-serif;line-height:1.15}
+.blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.28;z-index:-1;animation:float 18s ease-in-out infinite alternate}
+.b1{background:var(--a);top:-15vmax;left:-10vmax}.b2{background:var(--b);bottom:-18vmax;right:-12vmax;animation-delay:-9s}
+@keyframes float{to{transform:translate(8vmax,6vmax) scale(1.2)}}
+#glow{position:fixed;width:340px;height:340px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ff7ac633,transparent 65%);transform:translate(-50%,-50%);z-index:-1}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 5vw;background:#12101fcc;backdrop-filter:blur(12px);z-index:20}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;transition:color .25s}
+nav a:hover{color:var(--b)}
+.logo{font-weight:800;font-size:18px;color:var(--text)}
+.lang{display:flex;gap:4px;background:var(--card);padding:4px;border-radius:99px}
+.lang button{border:0;background:none;color:var(--mute);font:600 13px Inter,sans-serif;padding:6px 12px;border-radius:99px;cursor:pointer;transition:.3s}
+.lang button.on{background:var(--b);color:#12101f}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+section{padding:110px 5vw 40px;max-width:1100px;margin:auto}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hero small{color:var(--b);font-size:18px}
+.hero h1{overflow-wrap:anywhere;font-size:clamp(28px,8.5vw,104px);font-weight:800;margin:10px 0;letter-spacing:-.02em}
+.hero h1 span{display:inline-block;background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.hero p{max-width:560px;color:var(--mute);font-size:20px}
+.btn{display:inline-block;margin-top:30px;padding:14px 30px;border-radius:99px;background:var(--a);color:#12101f;font-weight:600;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 10px 30px #ff7ac655}
+h2{font-size:clamp(26px,4vw,40px);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);padding:26px;border-radius:22px;border:1px solid #ffffff12;transition:transform .15s,border-color .3s;transform-style:preserve-3d}
+.card:hover{border-color:var(--b)}
+.card h3{font-size:17px;margin-bottom:10px;color:var(--b)}
+.card p{color:var(--mute);font-size:16px}
+.about p{max-width:680px;color:var(--mute);font-size:19px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags span{padding:9px 18px;border-radius:99px;border:1px solid var(--a);color:var(--text);transition:.3s}
+.tags span:hover{background:var(--a);color:#12101f}
+.docs{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.doc{padding:0;overflow:hidden;position:relative;aspect-ratio:3/4;display:flex;align-items:flex-end;text-decoration:none;color:var(--text);cursor:zoom-in}
+.doc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.doc:hover img{transform:scale(1.08)}
+.doc b{position:relative;padding:34px 16px 14px;width:100%;background:linear-gradient(transparent,#12101fee);font-size:15px}
+.add{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2px dashed var(--mute);background:none;cursor:pointer;color:var(--mute);aspect-ratio:3/4;text-align:center;gap:6px;font-size:15px}
+.add i{font-style:normal;font-size:44px;color:var(--b)}
+.add:hover{border-color:var(--a);color:var(--text)}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+/* certificate viewer */
+#lb{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:64px 16px 20px;background:#07050fec;backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;cursor:zoom-out}
+#lb.show{opacity:1;visibility:visible;transition:opacity .35s}
+#lb figure{width:min(94vw,1180px);max-height:100%;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);background:var(--card);border-radius:20px;overflow:hidden;border:1px solid #ffffff18;cursor:default;opacity:0;transform:translateY(40px) scale(.82);transition:transform .55s cubic-bezier(.2,1.1,.3,1),opacity .35s}
+#lb.show figure{opacity:1;transform:none}
+.lb-stage{position:relative;height:min(74vh,700px);background:radial-gradient(ellipse at center,#28243c 0%,#09080e 78%);overflow:hidden;display:grid;place-items:center;touch-action:none}
+.lb-slide{position:absolute;inset:0;display:grid;grid-template: minmax(0,1fr) / minmax(0,1fr);place-items:center}
+.lb-slide.fwd{animation:inR .55s cubic-bezier(.2,.8,.2,1)}
+.lb-slide.back{animation:inL .55s cubic-bezier(.2,.8,.2,1)}
+.lb-slide.fade{animation:inF .45s}
+.lb-slide.fwd img,.lb-slide.back img,.lb-slide.fade img{animation:photoReveal .55s ease both}
+@keyframes inR{from{transform:translateX(14%) scale(.96);opacity:0;filter:blur(10px)}}
+@keyframes inL{from{transform:translateX(-14%) scale(.96);opacity:0;filter:blur(10px)}}
+@keyframes inF{from{opacity:0}}
+@keyframes photoReveal{from{opacity:0;filter:blur(8px) saturate(.75)}to{opacity:1;filter:blur(0) saturate(1)}}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in;user-select:none;-webkit-user-drag:none;touch-action:none;will-change:transform;transition:transform .3s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 12px 24px #0008)}
+#lb img.zoomed{cursor:grab}
+#lb img.drag{cursor:grabbing;transition:none}
+.lb-prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--b)}
+.lb-prog.run{animation:prog 5s linear forwards}
+@keyframes prog{to{width:100%}}
+#lb figcaption{display:flex;flex-direction:column;padding:56px 32px 26px;overflow:auto;border-left:1px solid #ffffff14}
+#lb figcaption h3{margin:0 0 16px}#lb figcaption p{margin:0}
+#lb figcaption.fwd h3,#lb figcaption.fwd p{animation:capR .6s cubic-bezier(.2,.8,.2,1) backwards}
+#lb figcaption.back h3,#lb figcaption.back p{animation:capL .6s cubic-bezier(.2,.8,.2,1) backwards}
+#lb figcaption.fade h3,#lb figcaption.fade p{animation:inF .5s backwards}
+#lb figcaption.fwd p,#lb figcaption.back p{animation-delay:.1s}
+@keyframes capR{from{transform:translateX(60px);opacity:0;filter:blur(8px)}}
+@keyframes capL{from{transform:translateX(-60px);opacity:0;filter:blur(8px)}}
+#lb h3{font-size:clamp(20px,2.2vw,28px);color:var(--b);margin-bottom:16px}
+#lb p{color:var(--mute);font-size:17px;max-width:60ch}
+.lb-dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:24px}
+.lb-dots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:#ffffff33;cursor:pointer;transition:width .35s,background .3s}
+.lb-dots button.on{width:26px;background:var(--a)}
+.lb-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 16px;z-index:3;cursor:default;pointer-events:none}
+.lb-top>*{pointer-events:auto}
+#lbCount{color:var(--mute);font-size:15px;padding-left:4px}
+.lb-tools{display:flex;gap:8px}
+.lb-tools button,.lb-tools a,.lb-nav{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff24;border-radius:50%;background:#ffffff1c;color:var(--text);backdrop-filter:blur(10px);box-shadow:0 8px 24px #0004;cursor:pointer;text-decoration:none;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.lb-tools button:hover,.lb-tools a:hover,.lb-nav:hover{background:var(--b);color:#12101f;transform:translateY(-2px);box-shadow:0 0 22px #7affd155}
+.lb-tools button:active,.lb-nav:active{transform:scale(.92)}
+#lbPlay.on{background:var(--a);color:#12101f}
+#lbPlay .i-pause,#lbPlay.on .i-play{display:none}
+#lbPlay.on .i-pause{display:block}
+.lb-nav{position:absolute;top:50%;margin-top:-21px;z-index:3}
+.lb-nav.prev{left:max(12px,2vw)}.lb-nav.next{right:max(12px,2vw)}
+footer{padding:80px 5vw 60px;text-align:center}
+footer a{color:var(--b);font-size:22px;text-decoration:none}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* language swap: text blurs out and in */
+body.sw [data-i]{opacity:0;filter:blur(8px);transform:translateY(8px)}
+[data-i]{transition:opacity .35s,filter .35s,transform .35s}
+/* shutter wipe on language change + page load */
+#shutter{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));transform:translateY(0);transition:transform .7s cubic-bezier(.77,0,.18,1);pointer-events:none}
+#shutter.up{transform:translateY(-101%)}
+#shutter.down{transition:none;transform:translateY(101%)}
+#shutter span{font:800 clamp(40px,10vw,120px) Unbounded,"Noto Sans Georgian",sans-serif;color:#12101f}
 
-/* ---------- 2. YOUR DIPLOMAS (only you can add them, here in the code) ----------
-   1) Put the image in the "docs" folder.
-   2) Copy one block below, change src, title and text.
-   Visitors see the title on the card; when they click it, they see the image and your text.
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
 
-   RULES FOR EDITING:
-   - Each certificate has its own title and text in en / ka / ru.
-   - Keep every text on ONE line (do not press Enter inside the quotes).
-   - Keep a comma between blocks.
-   - Inside "..." do not type a plain double quote ("); use « » „ “ or ' instead.
-*/
-const DOCS=[
-  {
-    src:"docs/Stanford Code in Place Certificate.png",
-    title:{en:"Stanford Code in Place", ka:"Stanford Code in Place", ru:"Stanford Code in Place"},
-    text:{
-      en:"I received this certificate from Stanford University for successfully completing the Code in Place programme in 2026.",
-      ka:"ეს სერტიფიკატი მომენიჭა Stanford University-ის მიერ, Code in Place პროგრამის წარმატებით დასრულებისთვის 2026 წელს.",
-      ru:"Этот сертификат я получил от Стэнфордского университета за успешное завершение программы Code in Place в 2026 году."
-    }
-  },
-  {
-    src:"docs/Rotated Purple Programming Certificate.png",
-    title:{en:"SKILLWILL: Programming From Zero", ka:"SKILLWILL: Programming From Zero", ru:"SKILLWILL: Programming From Zero"},
-    text:{
-      en:"I received this certificate from SKILLWILL College for successfully completing the Programming From Zero programme in 2024.",
-      ka:"ეს სერტიფიკატი მომენიჭა კოლეჯ SKILLWILL-ის მიერ, Programming From Zero პროგრამის წარმატებით დასრულებისთვის 2024 წელს.",
-      ru:"Этот сертификат я получил от колледжа SKILLWILL за успешное завершение программы Programming From Zero в 2024 году."
-    }
-  },
-  {
-    src:"docs/Academic Excellence Certificate with Blue Seals.png",
-    title:{en:"2nd place at an international conference", ka:"მე-2 ადგილი საერთაშორისო კონფერენციაზე", ru:"2-е место на международной конференции"},
-    text:{
-      en:"I received this certificate for taking second place at the international conference «British, American and Georgian Studies» in 2025.",
-      ka:"ეს სერტიფიკატი მომენიჭა British, American and Georgian Studies საერთაშორისო კონფერენციაზე მეორე ადგილზე გასვლისთვის 2025 წელს.",
-      ru:"Этот сертификат я получил за второе место на международной конференции «British, American and Georgian Studies» в 2025 году."
-    }
-  },
-  {
-    src:"docs/IMG_5656.png",
-    title:{en:"National Archives of Georgia project", ka:"საქართველოს ეროვნული არქივის პროექტი", ru:"Проект Национального архива Грузии"},
-    text:{
-      en:"I received this certificate for taking part in the National Archives of Georgia project «The First Democratic Republic of Georgia» in 2025.",
-      ka:"ეს სერტიფიკატი მომენიჭა საქართველოს ეროვნული არქივის პროექტში „საქართველოს პირველი დემოკრატიული რესპუბლიკა“ მონაწილეობისთვის 2025 წელს.",
-      ru:"Этот сертификат я получил за участие в проекте Национального архива Грузии «Первая Демократическая Республика Грузия» в 2025 году."
-    }
-  },
-  {
-    src:"docs/IMG_5658.png",
-    title:{en:"Tourism conference", ka:"ტურიზმის კონფერენცია", ru:"Конференция по туризму"},
-    text:{
-      en:"I received this certificate for taking part in the international conference «Georgia's Tourism Potential, Challenges and Solutions» in 2024.",
-      ka:"ეს სერტიფიკატი მომენიჭა „საქართველოს ტურისტული პოტენციალი, გამოწვევები და გადაჭრის გზები“ საერთაშორისო კონფერენციაში მონაწილეობისთვის 2024 წელს.",
-      ru:"Этот сертификат я получил за участие в международной конференции «Туристический потенциал Грузии, вызовы и пути решения» в 2024 году."
-    }
-  },
-  {
-    src:"docs/IMG_5662.png",
-    title:{en:"BAGS Conference 2024", ka:"BAGS კონფერენცია 2024", ru:"Конференция BAGS 2024"},
-    text:{
-      en:"I received this certificate for taking part in the international conference «British, American and Georgian Studies» in 2024.",
-      ka:"ეს სერტიფიკატი მომენიჭა British, American and Georgian Studies საერთაშორისო კონფერენციაზე მონაწილეობისთვის 2024 წელს.",
-      ru:"Этот сертификат я получил за участие в международной конференции «British, American and Georgian Studies» в 2024 году."
-    }
-  },
-  {
-    src:"docs/IMG_5663.png",
-    title:{en:"BAGS Conference 2025", ka:"BAGS კონფერენცია 2025", ru:"Конференция BAGS 2025"},
-    text:{
-      en:"I received this certificate for taking part in the international conference «British, American and Georgian Studies» in 2025.",
-      ka:"ეს სერტიფიკატი მომენიჭა British, American and Georgian Studies საერთაშორისო კონფერენციაზე მონაწილეობისთვის 2025 წელს.",
-      ru:"Этот сертификат я получил за участие в международной конференции «British, American and Georgian Studies» в 2025 году."
-    }
-  },
-  {
-    src:"docs/IMG_5664.png",
-    title:{en:"Physical activity diploma", ka:"ფიზიკური აქტივობის დიპლომი", ru:"Диплом за физическую активность"},
-    text:{
-      en:"I was given this diploma for active participation in events promoting physical activity in 2019.",
-      ka:"ეს დიპლომი გადმომეცა ფიზიკური აქტივობის საპოპულარიზაციო ღონისძიებებში აქტიური მონაწილეობისათვის 2019 წელს.",
-      ru:"Этот диплом мне вручили за активное участие в мероприятиях по популяризации физической активности в 2019 году."
-    }
-  },
-  {
-    src:"docs/IMG_5665.png",
-    title:{en:"Medical Weekend School", ka:"სამედიცინო საკვირაო სკოლა", ru:"Медицинская воскресная школа"},
-    text:{
-      en:"I received this certificate for successfully completing the Medical Weekend School in 2025.",
-      ka:"ეს სერტიფიკატი მომენიჭა სამედიცინო საკვირაო სკოლის წარმატებით დასრულებისთვის 2025 წელს.",
-      ru:"Этот сертификат я получил за успешное окончание медицинской воскресной школы в 2025 году."
-    }
-  },
-  {
-    src:"docs/IMG_5666.png",
-    title:{en:"Youth and Global Opportunities", ka:"Youth and Global Opportunities", ru:"Youth and Global Opportunities"},
-    text:{
-      en:"I received this certificate for taking part in the «Youth and Global Opportunities Conference 2024».",
-      ka:"ეს სერტიფიკატი მომენიჭა „Youth and Global Opportunities Conference 2024“-ში მონაწილეობისთვის.",
-      ru:"Этот сертификат я получил за участие в конференции «Youth and Global Opportunities Conference 2024»."
-    }
-  },
-  {
-    src:"docs/IMG_5667.png",
-    title:{en:"Cultural relations diploma", ka:"კულტურული ურთიერთობების დიპლომი", ru:"Диплом за культурные связи"},
-    text:{
-      en:"I was awarded this diploma for my contribution to strengthening cultural relations between nations in 2025.",
-      ka:"ეს დიპლომი მომანიჭეს ერებს შორის კულტურული ურთიერთობების განმტკიცებაში შეტანილი წვლილისთვის 2025 წელს.",
-      ru:"Этот диплом мне присудили за вклад в укрепление культурных связей между народами в 2025 году."
-    }
-  },
-  {
-    src:"docs/IMG_5668.png",
-    title:{en:"Media literacy olympiad", ka:"მედიაწიგნიერების ოლიმპიადა", ru:"Олимпиада по медиаграмотности"},
-    text:{
-      en:"I received this certificate for taking part in the Media Literacy Olympiad in 2024.",
-      ka:"ეს სერტიფიკატი მომენიჭა მედიაწიგნიერების ოლიმპიადაში მონაწილეობისთვის 2024 წელს.",
-      ru:"Этот сертификат я получил за участие в олимпиаде по медиаграмотности в 2024 году."
-    }
-  },
-  {
-    src:"docs/wereteli.png",
-    title:{en:"3rd place at an international conference", ka:"მე-3 ადგილი საერთაშორისო კონფერენციაზე", ru:"3-е место на международной конференции"},
-    text:{
-      en:"I received this certificate for taking third place at the international conference «British, American and Georgian Studies» in 2024.",
-      ka:"ეს სერტიფიკატი მომენიჭა British, American and Georgian Studies საერთაშორისო კონფერენციაზე მესამე ადგილზე გასვლისთვის 2024 წელს.",
-      ru:"Этот сертификат я получил за третье место на международной конференции «British, American and Georgian Studies» в 2024 году."
-    }
-  }
-];
-
-/* ---------- code below: no need to edit ---------- */
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const shutter=$("#shutter");
-let lang=localStorage.getItem("lang")||"en";
-function apply(l){
-  lang=l;document.documentElement.lang=l;
-  $$("[data-i]").forEach(e=>e.textContent=T[l][e.dataset.i]);
-  $$(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
-  $$(".doc b[data-t]").forEach(e=>e.textContent=JSON.parse(e.dataset.t)[l]||"");
-  try{localStorage.setItem("lang",l)}catch(e){}
-  if(window.lbReady){refreshLb();buildDots()}
-}
-function change(l){
-  if(l===lang)return;
-  $("#sw").textContent=T[l].hi;
-  shutter.className="down";void shutter.offsetWidth;shutter.className="";           // slide in from below
-  setTimeout(()=>{apply(l);},750);
-  setTimeout(()=>{shutter.className="up";},1100);                                     // slide away upward
-}
-$$(".lang button").forEach(b=>b.onclick=()=>change(b.dataset.l));
-
-/* skills shown on the page: add or remove keys here (the words live in T above as sk1, sk2, ...) */
-const SKILLS=["sk1","sk2","sk3","sk4","sk5","sk6","sk7","sk8","sk9","sk10","sk11","sk12","sk13","sk14"];
-const tagBox=$(".tags");tagBox.innerHTML="";
-SKILLS.forEach(k=>{const s=document.createElement("span");s.dataset.i=k;tagBox.appendChild(s)});
-
-/* "Why choose me" cards: built from the list below, so you do NOT need to edit the HTML.
-   To add a card: write wNNt / wNNp in T above (for all 3 languages) and add the number here. */
-const WHY=[1,2,3,4,5,6,7,8,9,10];
-const whyBox=$("#why .grid");whyBox.innerHTML="";
-WHY.forEach(n=>{
-  const c=document.createElement("div");c.className="card";
-  const h=document.createElement("h3");h.dataset.i="w"+n+"t";
-  const p=document.createElement("p");p.dataset.i="w"+n+"p";
-  c.append(h,p);whyBox.appendChild(c);
-});
-
-// page-load shutter
-apply(lang);$("#sw").textContent=T[lang].hi;
-setTimeout(()=>shutter.className="up",600);
-
-// reveal on scroll
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
-$$(".rv").forEach(e=>io.observe(e));
-
-// cursor glow + 3D tilt on cards
-addEventListener("pointermove",e=>{const g=$("#glow");g.style.left=e.clientX+"px";g.style.top=e.clientY+"px"});
-document.addEventListener("pointermove",e=>{
-  if(matchMedia("(hover:none)").matches)return;
-  const c=e.target.closest&&e.target.closest(".card:not(.add)");
-  $$(".card").forEach(x=>{if(x!==c)x.style.transform=""});
-  if(!c)return;const r=c.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;
-});
-
-// documents (read-only: visitors cannot add anything)
-const grid=$("#docGrid"),lb=$("#lb");
-const stage=lb.querySelector(".lb-stage"),slide=lb.querySelector(".lb-slide"),big=slide.querySelector("img"),
-      cap=lb.querySelector("figcaption"),capH=cap.querySelector("h3"),capP=cap.querySelector("p"),dots=lb.querySelector(".lb-dots"),
-      prog=lb.querySelector(".lb-prog"),count=$("#lbCount"),dlBtn=$("#lbDl"),playBtn=$("#lbPlay"),closeBtn=$("#lbClose");
-// accepts either a plain string or {en,ka,ru}; falls back to English
-const tt=o=>typeof o==="string"?o:((o&&(o[lang]||o.en))||"");
-const good=()=>DOCS.filter(d=>!d.bad);
-let cur=0,z=1,px=0,py=0,playing=false,lastFocus=null;
-
-/* if a file is not found, also try spaces/underscores and png/jpg spellings of the same name */
-function variants(src){
-  const m=src.match(/^(.*)\.(\w+)$/);if(!m)return[src];
-  const out=[];
-  [m[1],m[1].replace(/ /g,"_"),m[1].replace(/_/g," ")].forEach(b=>[m[2],"png","jpg","jpeg","PNG","JPG"].forEach(x=>{const v=b+"."+x;if(!out.includes(v))out.push(v)}));
-  return out;
-}
-function addDoc(d){
-  const a=document.createElement("a");a.className="card doc";a.href=encodeURI(d.src);
-  a.innerHTML=`<img alt="" loading="lazy"><b></b>`;
-  const im=a.querySelector("img");
-  const tries=variants(d.src);let n=0;
-  im.onerror=()=>{
-    if(++n<tries.length){d.src=tries[n];im.src=encodeURI(d.src);return}
-    d.bad=true;a.remove();console.warn("Certificate image not found (check the file name in the docs folder):",tries[0]);buildDots();
-  };
-  im.src=encodeURI(d.src);
-  const b=a.querySelector("b");b.dataset.t=JSON.stringify(d.title);b.textContent=tt(d.title);
-  a.onclick=e=>{e.preventDefault();openLb(DOCS.indexOf(d))};
-  grid.appendChild(a);
-}
-DOCS.forEach(addDoc);
-if(!DOCS.length){const p=document.createElement("p");p.className="note";p.dataset.i="docempty";p.textContent=T[lang].docempty;grid.after(p)}
-
-/* zoom + pan */
-function paint(){
-  const cw=big.clientWidth,ch=big.clientHeight,nw=big.naturalWidth||cw,nh=big.naturalHeight||ch,f=Math.min(cw/nw,ch/nh);
-  const mx=Math.max(0,(nw*f*z-stage.clientWidth)/2),my=Math.max(0,(nh*f*z-stage.clientHeight)/2);
-  px=Math.min(mx,Math.max(-mx,px));py=Math.min(my,Math.max(-my,py));
-  big.style.transform=`translate(${px}px,${py}px) scale(${z})`;
-  big.classList.toggle("zoomed",z>1);
-}
-function setZ(v){z=Math.min(6,Math.max(1,v));if(z===1)px=py=0;paint()}
-
-/* captions (also refreshed when the language changes) */
-function refreshLb(){
-  if(!lb.classList.contains("show"))return;
-  const d=DOCS[cur];capH.textContent=tt(d.title);capP.textContent=tt(d.text);
-}
-function buildDots(){
-  dots.innerHTML="";
-  good().forEach(d=>{
-    const b=document.createElement("button");b.setAttribute("aria-label",tt(d.title));
-    b.onclick=()=>show(DOCS.indexOf(d),DOCS.indexOf(d)>cur?1:-1);
-    b.className=d===DOCS[cur]?"on":"";dots.appendChild(b);
-  });
-  const l=good();count.textContent=l.length?`${Math.max(1,l.indexOf(DOCS[cur])+1)} / ${l.length}`:"";
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{display:block;width:22px;height:2px;background:var(--text);transition:transform .3s,opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+nav{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(safe-area-inset-right))}
+@media(hover:none){#glow{display:none}}
+@media(max-width:760px){
+ body{font-size:16px}
+ nav{padding-top:10px;padding-bottom:10px}
+ .logo{margin-right:auto}
+ .burger{display:flex}
+ nav .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#12101ff5;backdrop-filter:blur(14px);padding:0 5vw;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s cubic-bezier(.2,.8,.2,1),opacity .3s,padding .3s}
+ nav .links.open{max-height:340px;opacity:1;padding:6px 5vw 14px}
+ nav .links a{padding:14px 0;font-size:17px;border-bottom:1px solid #ffffff14}
+ section{padding:84px 5vw 24px}
+ .hero small{font-size:16px}
+ .hero p{font-size:17px}
+ .about p{font-size:17px}
+ .card{padding:20px}
+ .docs{grid-template-columns:repeat(2,1fr);gap:12px}
+ .doc b{font-size:13px;padding:26px 10px 10px}
+ .lang button{padding:6px 9px}
+ #lb{padding:calc(58px + env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ #lb figure{width:min(94vw,560px);grid-template-columns:1fr;overflow:auto}
+ .lb-stage{height:min(52vh,calc(100vh - 230px));height:min(52svh,calc(100svh - 230px));flex:none}
+ #lb figcaption{border-left:0;border-top:1px solid #ffffff14;padding:16px 16px 14px}
+ .lb-nav{width:38px;height:38px;margin-top:-19px;background:#000a}
+ footer a{font-size:18px;overflow-wrap:anywhere}
 }
 
-/* slideshow */
-function restartProg(){prog.classList.remove("run");void prog.offsetWidth;if(playing)prog.classList.add("run")}
-function setPlay(on){playing=on;playBtn.classList.toggle("on",on);playBtn.setAttribute("aria-pressed",on);restartProg()}
-prog.onanimationend=()=>{if(playing)go(1)};
+/* ---------- alignment + room for longer text ---------- */
+/* About: wider text block, easier to read */
+.about p{max-width:860px;line-height:1.8;text-align:left}
 
-function show(i,dir){
-  cur=i;const d=DOCS[i];
-  setZ(1);
-  big.src=encodeURI(d.src);
-  dlBtn.href=encodeURI(d.src);dlBtn.setAttribute("download",d.src.split("/").pop());
-  slide.className="lb-slide";void slide.offsetWidth;slide.classList.add(dir>0?"fwd":dir<0?"back":"fade");
-  cap.className="";void cap.offsetWidth;cap.className=dir>0?"fwd":dir<0?"back":"fade";
-  refreshLb();buildDots();restartProg();
-}
-function go(step){
-  const l=good();if(l.length<2)return;
-  const n=(l.indexOf(DOCS[cur])+step+l.length)%l.length;
-  show(DOCS.indexOf(l[n]),step);
-}
-function openLb(i){
-  lastFocus=document.activeElement;
-  lb.classList.add("show");document.body.style.overflow="hidden";
-  show(i,0);closeBtn.focus({preventScroll:true});
-}
-function closeLb(){
-  if(!lb.classList.contains("show"))return;
-  lb.classList.remove("show");document.body.style.overflow="";setPlay(false);
-  if(lastFocus)lastFocus.focus({preventScroll:true});
+/* Why choose me: 2 even columns on desktop (10 cards = 5 neat rows), 1 on mobile */
+#why .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+#why .card{display:flex;flex-direction:column;height:100%;padding:28px 30px}
+.card h3{overflow-wrap:anywhere;line-height:1.3}
+.card p{line-height:1.7;overflow-wrap:break-word;hyphens:auto}
+
+@media(max-width:760px){
+  #why .grid{grid-template-columns:1fr;gap:14px}
+  #why .card{padding:20px}
 }
 
-/* controls */
-$("#lbIn").onclick=()=>setZ(z*1.5);
-$("#lbOut").onclick=()=>setZ(z/1.5);
-playBtn.onclick=()=>setPlay(!playing);
-closeBtn.onclick=closeLb;
-lb.querySelector(".prev").onclick=()=>go(-1);
-lb.querySelector(".next").onclick=()=>go(1);
-lb.onclick=e=>{if(e.target===lb)closeLb()};
-stage.addEventListener("wheel",e=>{e.preventDefault();setZ(z*(e.deltaY<0?1.15:1/1.15))},{passive:false});
-big.ondblclick=()=>setZ(z>1?1:2.5);
-addEventListener("resize",paint);
-addEventListener("keydown",e=>{
-  if(!lb.classList.contains("show"))return;
-  if(e.key==="Escape")closeLb();
-  else if(e.key==="ArrowRight")go(1);
-  else if(e.key==="ArrowLeft")go(-1);
-  else if(e.key==="+"||e.key==="=")setZ(z*1.5);
-  else if(e.key==="-")setZ(z/1.5);
-  else if(e.key==="0")setZ(1);
-  else if(e.key===" "&&document.activeElement===document.body){e.preventDefault();setPlay(!playing)}
-});
+/* ---------- diploma cards: image on top, title underneath ---------- */
+.docs{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));align-items:stretch}
+.doc{
+  aspect-ratio:auto;
+  display:flex;flex-direction:column;align-items:stretch;
+  overflow:hidden;padding:0;
+}
+.doc img{
+  position:static;inset:auto;
+  width:100%;height:auto;aspect-ratio:4/5;
+  object-fit:contain;
+  background:#0e0c1a;padding:8px;
+  transition:transform .4s;
+}
+.doc:hover img{transform:scale(1.04)}
+.doc b{
+  position:static;width:100%;
+  background:none;
+  padding:14px 16px 16px;
+  font-size:15px;line-height:1.35;
+  color:var(--text);
+  border-top:1px solid #ffffff14;
+  flex:1;
+}
 
-/* drag to pan, pinch to zoom, swipe to change slide (when not zoomed) */
-const ptr=new Map();let pinch0=0,z0=1,sx=null;
-big.onpointerdown=e=>{
-  big.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptr.size===1){sx=e.clientX;if(z>1)big.classList.add("drag")}
-  else if(ptr.size===2){sx=null;const [a,b]=[...ptr.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);z0=z}
-};
-big.onpointermove=e=>{
-  const p=ptr.get(e.pointerId);if(!p)return;
-  if(ptr.size===2){p.x=e.clientX;p.y=e.clientY;const [a,b]=[...ptr.values()];setZ(z0*Math.hypot(a.x-b.x,a.y-b.y)/pinch0)}
-  else{if(z>1){px+=e.clientX-p.x;py+=e.clientY-p.y;paint()}p.x=e.clientX;p.y=e.clientY}
-};
-big.onpointerup=big.onpointercancel=e=>{
-  const single=ptr.size===1;ptr.delete(e.pointerId);big.classList.remove("drag");
-  if(single&&z===1&&sx!==null){const dx=e.clientX-sx;if(Math.abs(dx)>60)go(dx<0?1:-1)}
-  sx=null;
-};
-window.lbReady=true;
-
-// mobile menu
-const burger=$(".burger"),links=$("nav .links");
-function menu(open){links.classList.toggle("open",open);burger.classList.toggle("open",open);burger.setAttribute("aria-expanded",open)}
-burger.onclick=()=>menu(!links.classList.contains("open"));
-links.onclick=e=>{if(e.target.tagName==="A")menu(false)};
-addEventListener("keydown",e=>e.key==="Escape"&&menu(false));
+@media(max-width:760px){
+  .docs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .doc img{padding:6px}
+  .doc b{font-size:13px;padding:10px 10px 12px}
+}
