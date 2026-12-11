@@ -1,7 +1,7 @@
 :root{--bg:#12101f;--card:#1c1930;--text:#ece9f7;--mute:#a49fc0;--a:#ff7ac6;--b:#7affd1;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:400 17px/1.65 Inter,"Noto Sans Georgian",sans-serif;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 Inter,"Noto Sans Georgian",sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,h3,.logo{font-family:Unbounded,"Noto Sans Georgian",sans-serif;line-height:1.15}
 .blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.28;z-index:-1;animation:float 18s ease-in-out infinite alternate}
 .b1{background:var(--a);top:-15vmax;left:-10vmax}.b2{background:var(--b);bottom:-18vmax;right:-12vmax;animation-delay:-9s}
@@ -170,15 +170,56 @@ nav{padding-left:max(5vw,env(safe-area-inset-left));padding-right:max(5vw,env(sa
 .doc b{
   position:static;width:100%;
   background:none;
-  padding:14px 16px 16px;
+  padding:14px 16px 6px;
   font-size:15px;line-height:1.35;
   color:var(--text);
   border-top:1px solid #ffffff14;
   flex:1;
 }
 
+/* ---------- "Read more →" hint: right corner, green, soft glow ---------- */
+.doc .more{
+  display:flex;align-items:center;justify-content:flex-end;gap:6px;
+  align-self:stretch;width:100%;
+  padding:0 16px 14px;
+  color:var(--b);font-size:14px;font-weight:600;
+  text-shadow:0 0 10px #7affd188;
+  transition:text-shadow .3s;
+}
+.doc .more svg{
+  flex:none;
+  transition:transform .3s,filter .3s;
+  filter:drop-shadow(0 0 4px #7affd1aa);
+}
+.doc:hover .more{text-shadow:0 0 14px #7affd1}
+.doc:hover .more svg{transform:translateX(6px);filter:drop-shadow(0 0 7px #7affd1)}
+
+/* gentle arrow nudge so the hint is visible without hover (phones) */
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+
+/* ---------- phone ---------- */
 @media(max-width:760px){
   .docs{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .doc{border-radius:18px}
   .doc img{padding:6px}
-  .doc b{font-size:13px;padding:10px 10px 12px}
+  .doc b{font-size:13px;padding:10px 10px 6px}
+  .doc .more{padding:0 10px 12px;font-size:13px;gap:5px}
+  .doc .more svg{width:15px;height:15px}
+}
+
+/* touch screens have no hover: show the glow all the time, react to taps */
+@media(hover:none){
+  .doc .more{text-shadow:0 0 12px #7affd1aa}
+  .doc .more svg{animation:nudge 1.8s ease-in-out infinite;filter:drop-shadow(0 0 6px #7affd1)}
+  .doc{transition:transform .2s,border-color .3s,box-shadow .3s}
+  .doc:active{transform:scale(.96);border-color:var(--b);box-shadow:0 0 22px #7affd133}
+  .lang button,.burger,.lb-tools button,.lb-tools a,.lb-nav{touch-action:manipulation}
+}
+
+/* very small phones */
+@media(max-width:380px){
+  .docs{gap:10px}
+  .doc b{font-size:12px}
+  .doc .more{font-size:12px}
+  .hero p{font-size:16px}
 }
